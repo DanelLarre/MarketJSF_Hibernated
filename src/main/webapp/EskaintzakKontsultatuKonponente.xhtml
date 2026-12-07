@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<f:view>
+		<h:form>
+			<h3>Eskaintzak bilatu</h3>
+
+			<h:inputText id="bilaketaTxt"
+				value="#{eskaintzakKontsultatuBean.bilaketa}" />
+			<h:selectOneMenu id="kategoriaFiltro"
+				value="#{eskaintzakKontsultatuBean.kategoria}"
+				converter="omnifaces.SelectItemsConverter"
+				style="margin-left: 10px;">
+				<f:selectItem itemLabel="-- Guztiak --" itemValue="#{null}" />
+				<f:selectItems value="#{eskaintzakKontsultatuBean.kategoriak}" var="k"
+					itemValue="#{k}" itemLabel="#{k.izena}" />
+			</h:selectOneMenu>
+			<h:commandButton value="Bilatu"
+				action="#{eskaintzakKontsultatuBean.bilatuEskaintzak}"
+				style="margin-left: 10px; padding: 3px 15px;" />
+
+			<br />
+			<br />
+			<h:messages infoStyle="color: blue; font-weight: bold;"
+				errorStyle="color: red; font-weight: bold;" />
+
+			<h:outputText value="Eskaintzak (Klikatu eskaintza ikusteko)"
+				style="font-weight: bold;" />
+			<br />
+
+			<h:dataTable value="#{eskaintzakKontsultatuBean.eskaintzak}"
+				var="sale" border="1"
+				style="border-collapse: collapse; width: 100%; text-align: left;">
+				<h:column>
+					<f:facet name="header">Tituloa</f:facet>
+					<h:commandLink value="#{sale.title}"
+						action="#{eskaintzakKontsultatuBean.ikusiXehetasunak(sale)}"
+						style="color: blue; text-decoration: underline;" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">Kategoria</f:facet>
+					<h:outputText
+						value="#{sale.kategoria != null ? sale.kategoria.izena : '-'}" />
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">Prezioa</f:facet>
+					<h:outputText value="#{sale.price}" />
+				</h:column>
+
+				<h:column>
+					<f:facet name="header">Argitarapen eguna</f:facet>
+					<h:outputText value="#{sale.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" />
+					</h:outputText>
+				</h:column>
+			</h:dataTable>
+			<h:commandButton value="Itxi"
+				action="Main"
+				immediate="true"
+				style="margin-top: 15px; background-color: #D32F2F; color: white; border: none; border-radius: 4px; padding: 8px 16px; font-weight: bold; cursor: pointer;" />
+		</h:form>
+	</f:view>
+</ui:composition>
+</html>

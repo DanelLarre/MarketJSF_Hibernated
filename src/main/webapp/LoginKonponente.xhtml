@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<f:view>
+		<h2 style="text-align: center;">Saioa hasi</h2>
+
+		<h:form id="loginForm" style="text-align: center;">
+			<h:messages id="mezuak" errorStyle="color: red; font-weight: bold;"
+				infoStyle="color: green; font-weight: bold;"
+				style="list-style-type: none; padding-left: 0;" />
+
+			<h:panelGrid columns="2" cellpadding="5"
+				style="margin: 0 auto; text-align: left;">
+				<h:outputLabel for="email" value="Emaila:" />
+				<p:inputText id="email" value="#{loginBean.email}" required="true"
+					requiredMessage="Emaila sartu behar duzu." />
+
+				<h:outputLabel for="password" value="Pasahitza:" />
+				<p:password id="password" value="#{loginBean.password}"
+					required="true" requiredMessage="Pasahitza sartu behar duzu."
+					feedback="false" />
+			</h:panelGrid>
+
+			<br />
+
+			<p:commandButton value="Saioa hasi" action="#{loginBean.login}"
+				ajax="false" style="width: 125px;" />
+			<p:button value="Erregistratu" outcome="Register"
+				style="margin-left: 10px; width: 125px;" />
+			<p:button value="Itxi" outcome="Main2"
+				style="margin-left: 10px; width: 125px; background-color: #d9534f; border-color: #d9534f;" />
+		</h:form>
+	</f:view>
+</ui:composition>
+</html>

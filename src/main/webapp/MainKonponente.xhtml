@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<f:view>
+		<h:form style="text-align: center;">
+			<h3 style="font-family: 'Segoe UI', Arial, sans-serif; color: #333; font-weight: 500; font-size: 20px; margin-bottom: 16px;">
+				Kaixo #{loginBean.currentUser.userName}, aukeratu:
+			</h3>
+			<h:panelGrid columns="1" cellpadding="8" style="margin: 0 auto;">
+				<h:commandButton value="Eskaintza sortu" action="EskaintzaSortu"
+					style="width: 220px; padding: 8px; cursor: pointer;" />
+
+				<h:commandButton value="Eskaintzak kontsultatu"
+					action="EskaintzakKontsultatu"
+					style="width: 220px; padding: 8px; cursor: pointer;" />
+
+				<h:commandButton value="Saioa itxi" action="#{loginBean.logout}"
+					onclick="return konfirmatuSaioaItxi();"
+					style="width: 220px; padding: 8px; background-color: #d9534f; color: white; border: none; cursor: pointer;" />
+			</h:panelGrid>
+		</h:form>
+	</f:view>
+</ui:composition>
+</html>

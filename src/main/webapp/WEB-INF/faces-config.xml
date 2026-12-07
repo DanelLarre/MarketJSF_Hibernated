@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd"
+	version="4.0">
+
+	<!-- Navegación desde Main.xhtml -->
+	<navigation-rule>
+		<from-view-id>/Main.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>EskaintzaSortu</from-outcome>
+			<to-view-id>/EskaintzaSortu.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>EskaintzakKontsultatu</from-outcome>
+			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<!-- Navegación desde EskaintzaSortu.xhtml -->
+	<navigation-rule>
+		<from-view-id>/EskaintzaSortu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>Main</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<!-- Navegación desde EskaintzakKontsultatu.xhtml -->
+	<navigation-rule>
+		<from-view-id>/EskaintzakKontsultatu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>Main</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>EskaintzaXehetasunak</from-outcome>
+			<to-view-id>/EskaintzaXehetasunak.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<!-- Navegación desde EskaintzaXehetasunak.xhtml -->
+	<navigation-rule>
+		<from-view-id>/EskaintzaXehetasunak.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>EskaintzakKontsultatu</from-outcome>
+			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+</faces-config>

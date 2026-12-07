@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<f:view>
+		<h:form>
+			<h3>Eskaintzaren xehetasunak</h3>
+
+			<h:messages errorStyle="color: red; font-weight: bold;" />
+
+			<table border="1"
+				style="border-collapse: collapse; width: 100%; text-align: left;">
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Tituloa</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.title}" />
+					</td>
+				</tr>
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Deskripzioa</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.description}" />
+					</td>
+				</tr>
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Prezioa</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.price} €" />
+					</td>
+				</tr>
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Egoera</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.egoeraTestua}" /></td>
+				</tr>
+				
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Kategoria</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.kategoria != null ? eskaintzakKontsultatuBean.aukeratutakoEskaintza.kategoria.izena : '-'}" />
+					</td>
+				</tr>
+				
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Argitarapen eguna</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.publicationDate}">
+							<f:convertDateTime pattern="dd-MM-yyyy" />
+						</h:outputText></td>
+				</tr>
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Saltzailea</td>
+					<td style="padding: 6px;"><h:outputText
+							value="#{eskaintzakKontsultatuBean.aukeratutakoEskaintza.seller.email}" />
+					</td>
+				</tr>
+				<tr>
+					<td style="font-weight: bold; padding: 6px;">Irudia</td>
+					<td style="padding: 6px;"><h:panelGroup
+							rendered="#{not empty eskaintzakKontsultatuBean.irudiaBase64}">
+							<img src="#{eskaintzakKontsultatuBean.irudiaBase64}" width="200"
+								alt="Eskaintzaren irudia" />
+						</h:panelGroup> <h:outputText value="Irudirik ez"
+							rendered="#{empty eskaintzakKontsultatuBean.irudiaBase64}" /></td>
+				</tr>
+			</table>
+
+			<br />
+			<h:commandButton value="Itxi" action="EskaintzakKontsultatu"
+				immediate="true" style="padding: 5px 20px;" />
+		</h:form>
+	</f:view>
+</ui:composition>
+</html>

@@ -1,0 +1,133 @@
+package domain;
+
+import java.io.File;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import jakarta.persistence.*;
+
+@Entity
+public class Seller implements Serializable {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	@Id
+	private String email;
+	private String name;
+	private String userName;
+	private String password;
+
+	@OneToMany(mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+	private List<Sale> sales = new ArrayList<Sale>();
+
+	public Seller() {
+		super();
+	}
+
+	public Seller(String email, String name, String userName, String password) {
+		this.email = email;
+		this.name = name;
+		this.userName = userName;
+		this.password = password;
+	}
+
+	public String getUserName() {
+		return userName;
+	}
+
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String toString() {
+		return email + ";" + name + sales;
+	}
+
+	/**
+	 * This method creates/adds a sale to a seller
+	 * 
+	 * @param title           of the sale
+	 * @param description     of the sale
+	 * @param status
+	 * @param selling         price
+	 * @param publicationDate
+	 * @return Sale
+	 */
+
+	public Sale addSale(String title, String description, int status, float price, Date pubDate, File file,
+			Kategoria kategoria) {
+
+		Sale sale = new Sale(title, description, status, price, pubDate, file, this, kategoria);
+		sales.add(sale);
+		return sale;
+	}
+
+	/**
+	 * This method checks if the ride already exists for that driver
+	 * 
+	 * @param from the origin location
+	 * @param to   the destination location
+	 * @param date the date of the ride
+	 * @return true if the ride exists and false in other case
+	 */
+
+	public boolean doesSaleExists(String title) {
+		for (Sale s : sales)
+			if (s.getTitle().compareTo(title) == 0)
+				return true;
+		return false;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Seller other = (Seller) obj;
+		if (email != other.email)
+			return false;
+		return true;
+	}
+
+	/*
+	 * public boolean doesSaleExist(String title, String description, int status,
+	 * float price, Date pubDate) { // TODO Auto-generated method stub return true;
+	 * }
+	 */
+
+	public Sale removeSale(String title, String description) {
+		return null;
+	}
+
+}

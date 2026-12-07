@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<f:view>
+		<script type="text/javascript">
+			function erakutsiIrudia(input) {
+				var fitxategia = input.files[0];
+				if (fitxategia) {
+					document.getElementById('aurrebista').src = URL
+							.createObjectURL(fitxategia);
+				}
+			}
+		</script>
+
+		<h:form enctype="multipart/form-data">
+			<h3>Sortu Eskaintza</h3>
+			<table>
+				<tr>
+					<td><h:outputLabel value="Tituloa" /></td>
+					<td><h:inputText id="tituloa"
+							value="#{eskaintzaSortuBean.tituloa}" /></td>
+					<td><h:outputLabel value="Argitarapen eguna"
+							style="font-weight: bold;" /></td>
+				</tr>
+
+				<tr>
+					<td style="vertical-align: top;"><h:outputLabel
+							value="Deskripzioa" /></td>
+					<td><h:inputTextarea id="deskripzioa"
+							value="#{eskaintzaSortuBean.deskripzioa}" rows="4" cols="30" /></td>
+					<td style="vertical-align: top;"><p:datePicker id="data"
+							value="#{eskaintzaSortuBean.data}" pattern="yyyy/MM/dd"
+							inline="false" /></td>
+				</tr>
+
+				<tr>
+					<td><h:outputLabel value="Prezioa" /></td>
+					<td><h:inputText id="prezioa"
+							value="#{eskaintzaSortuBean.prezioa}" size="10" />
+						<h:inputFile id="argazkia"
+							value="#{eskaintzaSortuBean.argazkiaPart}"
+							style="margin-left: 20px;" onchange="erakutsiIrudia(this)">
+							<f:event type="preRenderComponent"
+								listener="#{eskaintzaSortuBean.garbituArgazkia}" />
+						</h:inputFile></td>
+					<td></td>
+				</tr>
+
+				<tr>
+					<td><h:outputLabel value="Egoera" /></td>
+					<td><h:selectOneMenu id="egoera"
+							value="#{eskaintzaSortuBean.egoera}">
+							<f:selectItem itemValue="Berria" itemLabel="Berria" />
+							<f:selectItem itemValue="OsoOna" itemLabel="Oso ona" />
+							<f:selectItem itemValue="Egokia" itemLabel="Egokia" />
+							<f:selectItem itemValue="OsoZahara" itemLabel="Oso zaharra" />
+						</h:selectOneMenu></td>
+					<td rowspan="2" style="text-align: center;"><img
+						id="aurrebista" src="" alt="[Irudia hemen]" width="150" /></td>
+				</tr>
+				
+				<tr>
+					<td><h:outputLabel value="Kategoria" /></td>
+					<td><h:selectOneMenu id="kategoria"
+							value="#{eskaintzaSortuBean.kategoria}"
+							converter="omnifaces.SelectItemsConverter">
+							<f:selectItem itemLabel="-- Aukeratu --" itemValue="#{null}"
+								noSelectionOption="true" />
+							<f:selectItems value="#{eskaintzaSortuBean.kategoriak}" var="k"
+								itemValue="#{k}" itemLabel="#{k.izena}" />
+						</h:selectOneMenu></td>
+				</tr>
+
+				<tr>
+					<td></td>
+					<td><h:commandButton value="Sortu Eskaintza"
+							action="#{eskaintzaSortuBean.gordeEskaintza}"
+							style="background-color: #2196F3; color: white; border: none; border-radius: 4px; padding: 8px 16px; font-weight: bold; cursor: pointer;" /> 
+						<h:commandButton
+							value="Itxi" action="Main" immediate="true"
+							style="margin-left: 20px; background-color: #D32F2F; color: white; border: none; border-radius: 4px; padding: 8px 16px; font-weight: bold; cursor: pointer;" /></td>
+				</tr>
+
+				<tr>
+					<td></td>
+					<td colspan="2"><h:messages
+							infoStyle="color: green; font-weight: bold;"
+							errorStyle="color: red; font-weight: bold;"
+							style="list-style-type: none; padding-left: 0; margin-top: 10px;" />
+					</td>
+				</tr>
+			</table>
+
+		</h:form>
+	</f:view>
+</ui:composition>
+</html>

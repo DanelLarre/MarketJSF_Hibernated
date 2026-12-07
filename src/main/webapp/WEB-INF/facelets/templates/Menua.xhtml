@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition>
+	<h4>Menua</h4>
+
+	<!-- Saioa hasi gabe -->
+	<h:panelGroup rendered="#{!loginBean.loggedIn}">
+		<h:link value="Hasiera" outcome="Main2" styleClass="menu-link" />
+		<h:link value="Saioa hasi" outcome="Login" styleClass="menu-link" />
+		<h:link value="Erregistratu" outcome="Register" styleClass="menu-link" />
+	</h:panelGroup>
+
+	<!-- Saioa hasita -->
+	<h:panelGroup rendered="#{loginBean.loggedIn}">
+		<h:link value="Hasiera" outcome="Main" styleClass="menu-link" />
+		<h:link value="Eskaintza sortu" outcome="EskaintzaSortu" styleClass="menu-link" />
+		<h:link value="Eskaintzak kontsultatu" outcome="EskaintzakKontsultatu" styleClass="menu-link" />
+	</h:panelGroup>
+</ui:composition>
+</html>
