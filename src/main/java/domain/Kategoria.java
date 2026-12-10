@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 @Entity
 public class Kategoria implements Serializable {
 	private static final long serialVersionUID = 1L;
-
+	// PRUEBA COMMIT
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
