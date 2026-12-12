@@ -5,6 +5,7 @@
 	<groupId>org.is2.frameworks</groupId>
 	<artifactId>MarketJSF</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+	<packaging>war</packaging>
 	<name>MarketJSF</name>
 
 	<!-- Beheko bertsioak batera lan egiten dute. Tomcat-eko bertsioa aldatzen
